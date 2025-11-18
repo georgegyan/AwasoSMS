@@ -1,0 +1,45 @@
+<!-- views/admin/fee-receipt.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Receipt - <%= payment.receipt_number %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { padding: 40px; }
+        .receipt { max-width: 600px; margin: auto; background: white; padding: 20px; border: 1px solid #ccc; }
+        .receipt h2 { text-align: center; }
+        .receipt p { margin: 5px 0; }
+        .receipt table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .receipt th, .receipt td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .receipt .total { font-weight: bold; }
+        .receipt button { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <h2>Awaso Academy International</h2>
+        <p><strong>Receipt Number:</strong> <%= payment.receipt_number %></p>
+        <p><strong>Student:</strong> <%= student.first_name %> <%= student.last_name %></p>
+        <p><strong>Class:</strong> <%= student.class_name %></p>
+        <p><strong>Date:</strong> <%= payment.payment_date %></p>
+
+        <table>
+            <tr>
+                <th>Description</th>
+                <th>Amount</th>
+            </tr>
+            <tr>
+                <td>Fee Payment</td>
+                <td>GHC <%= payment.amount_paid %></td>
+            </tr>
+            <tr>
+                <td class="total">Amount Paid</td>
+                <td class="total">GHC <%= payment.amount_paid %></td>
+            </tr>
+        </table>
+
+        <p><strong>Amount Remaining:</strong> GHC <%= remaining %></p>
+        <button onclick="window.print()">🖨️ Print Receipt</button>
+    </div>
+</body>
+</html>

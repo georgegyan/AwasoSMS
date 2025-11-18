@@ -1,0 +1,26 @@
+<!-- views/admin/classes.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Classes - Awaso Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>🏫 Manage Classes</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Class Name</th>
+            <th>Teacher ID</th>
+        </tr>
+        <% classes.forEach(cls => { %>
+        <tr>
+            <td><%= cls.id %></td>
+            <td><%= cls.name %></td>
+            <td><%= cls.teacher_id || 'None' %></td>
+        </tr>
+        <% }) %>
+    </table>
+    <a href="/admin/classes/add">➕ Add New Class</a>
+</body>
+</html>

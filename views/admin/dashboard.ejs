@@ -1,0 +1,113 @@
+<!-- views/admin/dashboard.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Awaso Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        h2 {
+            color: #2c3e50;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px 0;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+ <%- include('../partials/admin-sidebar') %>
+<body>
+    <h2>Admin Dashboard - Awaso Academy International</h2>
+<!-- views/admin/dashboard.ejs -->
+<!-- Summary Cards -->
+<div style="display: flex; gap: 20px; margin-bottom: 30px;">
+    <div style="flex: 1; background: #1a3263; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+        <h3>Students</h3>
+        <p><%= students.length %></p>
+    </div>
+    <div style="flex: 1; background: #f2c431; color: #333; padding: 20px; border-radius: 8px; text-align: center;">
+        <h3>Fees Collected</h3>
+        <p>GHC <%= totalFeesCollected || '0' %></p>
+    </div>
+    <div style="flex: 1; background: #d9534f; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+        <h3>Outstanding</h3>
+        <p>GHC <%= totalOutstanding || '0' %></p>
+    </div>
+</div>
+<!-- Existing content -->
+<!-- <p><a href="/admin/users/add" class="btn">➕ Add New User</a></p>
+<p><a href="/admin/students/add" class="btn">➕ Add New Student</a></p> -->
+
+<!-- New: Fee History Section -->
+<h3>💰 Recent Fee Payments</h3>
+<% if (payments && payments.length > 0) { %>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Class</th>
+            <th>Amount Paid</th>
+            <th>Remaining</th>
+            <th>Date</th>
+            <th>Receipt</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% payments.forEach(payment => { %>
+        <tr>
+            <td><%= payment.first_name %> <%= payment.last_name %></td>
+            <td><%= payment.class_id %></td>
+            <td>GHC <%= payment.amount_paid %></td>
+            <td>GHC <%= payment.remaining %></td>
+            <td><%= payment.payment_date %></td>
+            <td><a href="/admin/fees/receipt/<%= payment.student_id %>" target="_blank">📄 View</a></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+<% } else { %>
+<p>No recent payments recorded.</p>
+<% } %>
+    <div class="section">
+        <h3>👤 User Management</h3>
+        <a href="/admin/users/add" class="btn">➕ Add New User</a>
+        <a href="/admin/users" class="btn">📋 Manage Users</a>
+    </div>
+
+    <div class="section">
+        <h3>👩‍🎓 Student Management</h3>
+        <a href="/admin/students/add" class="btn">➕ Add New Student</a>
+        <a href="/admin/students" class="btn">📋 Manage Students</a>
+    </div>
+
+    <div class="section">
+        <h3>📄 Reports</h3>
+        <a href="/admin/reports/terminal/1" class="btn">🖨️ Print Terminal Report</a>
+    </div>
+
+    <div class="section">
+        <h3>💰 Fee Management</h3>
+        <a href="/admin/fees" class="btn">💵 Manage Fees</a>
+    </div>
+
+    <div class="section">
+        <h3>📚 Academic Tools</h3>
+        <a href="/teacher/scores/add" class="btn">📊 Input Scores</a>
+        <a href="/admin/classes" class="btn">🏫 Manage Classes</a>
+    </div>
+</body>
+</html>

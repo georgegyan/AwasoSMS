@@ -1,0 +1,45 @@
+<!-- views/teacher/edit-behavior.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Behavior - <%= student.first_name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>✏️ Edit Behavior for <%= student.first_name %> <%= student.last_name %></h2>
+
+    <form action="/teacher/behavior/save" method="POST">
+        <input type="hidden" name="student_id" value="<%= student.id %>">
+
+        <label>Term:</label><br>
+        <select name="term" required>
+            <option value="1st Term" <%= behavior.term === '1st Term' ? 'selected' : '' %>>1st Term</option>
+            <option value="2nd Term" <%= behavior.term === '2nd Term' ? 'selected' : '' %>>2nd Term</option>
+            <option value="3rd Term" <%= behavior.term === '3rd Term' ? 'selected' : '' %>>3rd Term</option>
+        </select><br><br>
+
+        <label>Attendance: Days Present</label><br>
+        <input type="number" name="attendance_days_present" value="<%= behavior.attendance_days_present || 0 ?>"><br><br>
+
+        <label>Days Absent</label><br>
+        <input type="number" name="attendance_days_absent" value="<%= behavior.attendance_days_absent || 0 ?>"><br><br>
+
+        <label>Conduct:</label><br>
+        <select name="conduct">
+            <option value="Excellent" <%= behavior.conduct === 'Excellent' ? 'selected' : '' %>>Excellent</option>
+            <option value="Very Good" <%= behavior.conduct === 'Very Good' ? 'selected' : '' %>>Very Good</option>
+            <option value="Good" <%= behavior.conduct === 'Good' ? 'selected' : '' %>>Good</option>
+            <option value="Fair" <%= behavior.conduct === 'Fair' ? 'selected' : '' %>>Fair</option>
+            <option value="Poor" <%= behavior.conduct === 'Poor' ? 'selected' : '' %>>Poor</option>
+        </select><br><br>
+
+        <label>Interest & Participation:</label><br>
+        <textarea name="interest" rows="3"><%= behavior.interest || '' %></textarea><br><br>
+
+        <label>Teacher's Remark:</label><br>
+        <textarea name="teacher_remark" rows="3"><%= behavior.teacher_remark || '' %></textarea><br><br>
+
+        <button type="submit" class="btn">💾 Save Report</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!-- views/admin/receipts.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receipts - Awaso Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>🧾 Recent Receipts</h2>
+
+    <form method="get" action="/admin/receipts">
+        <label>Student name: <input type="text" name="student" value="<%= query && query.student ? query.student : '' %>"></label>
+        <label>From: <input type="date" name="from" value="<%= query && query.from ? query.from : '' %>"></label>
+        <label>To: <input type="date" name="to" value="<%= query && query.to ? query.to : '' %>"></label>
+        <button type="submit">Filter</button>
+        <a href="/admin/receipts.csv?<% if (query && query.student) { %>student=<%= encodeURIComponent(query.student) %>&<% } %><% if (query && query.from) { %>from=<%= query.from %>&<% } %><% if (query && query.to) { %>to=<%= query.to %>&<% } %>" class="btn">Export CSV</a>
+    </form>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Student</th>
+                <th>Class ID</th>
+                <th>Amount</th>
+                <th>Receipt</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (payments && payments.length > 0) { %>
+                <% payments.forEach(p => { %>
+                    <tr>
+                        <td><%= p.id %></td>
+                        <td><%= p.payment_date %></td>
+                        <td><%= p.first_name %> <%= p.last_name %></td>
+                        <td><%= p.class_id %></td>
+                        <td>GHC <%= p.amount_paid %></td>
+                        <td><a href="/api/fees/receipt/<%= p.id %>" target="_blank">Download</a></td>
+                    </tr>
+                <% }) %>
+            <% } else { %>
+                <tr><td colspan="6">No receipts found.</td></tr>
+            <% } %>
+        </tbody>
+    </table>
+
+    <% if (typeof page !== 'undefined' && typeof pages !== 'undefined') { %>
+        <div style="margin-top:10px">
+            <% if (page > 1) { %>
+                <a href="/admin/receipts?page=<%= page - 1 %><% if (query && query.student) { %>&student=<%= encodeURIComponent(query.student) %><% } %><% if (query && query.from) { %>&from=<%= query.from %><% } %><% if (query && query.to) { %>&to=<%= query.to %><% } %>">← Prev</a>
+            <% } %>
+            Page <%= page %> of <%= pages %>
+            <% if (page < pages) { %>
+                <a href="/admin/receipts?page=<%= page + 1 %><% if (query && query.student) { %>&student=<%= encodeURIComponent(query.student) %><% } %><% if (query && query.from) { %>&from=<%= query.from %><% } %><% if (query && query.to) { %>&to=<%= query.to %><% } %>">Next →</a>
+            <% } %>
+        </div>
+    <% } %>
+
+    <p><a href="/admin/dashboard">← Back to Dashboard</a></p>
+</body>
+</html>

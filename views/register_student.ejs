@@ -1,0 +1,49 @@
+<% layout('layout') %>
+<section class="content">
+  <h2>Register New Student</h2>
+
+  <% if (message) { %>
+    <div class="alert"><%= message %></div>
+  <% } %>
+
+  <form action="/students/register" method="POST" class="form-container">
+    <label>Full Name</label>
+    <input type="text" name="full_name" required />
+
+    <label>Class</label>
+    <select name="class_name" required>
+      <option value="">-- Select Class --</option>
+      <option value="Nursery 1">Nursery 1</option>
+      <option value="Nursery 2">Nursery 2</option>
+      <option value="KG 1">KG 1</option>
+      <option value="KG 2">KG 2</option>
+      <option value="Basic 1">Basic 1</option>
+      <option value="Basic 2">Basic 2</option>
+      <option value="Basic 3">Basic 3</option>
+      <option value="Basic 4">Basic 4</option>
+      <option value="Basic 5">Basic 5</option>
+      <option value="Basic 6">Basic 6</option>
+      <option value="Basic 7">Basic 7</option>
+      <option value="Basic 8">Basic 8</option>
+      <option value="Basic 9">Basic 9</option>
+    </select>
+
+    <label>Gender</label>
+    <select name="gender" required>
+      <option value="">-- Select Gender --</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label>Date of Birth</label>
+    <input type="date" name="date_of_birth" required />
+
+    <label>Parent Name</label>
+    <input type="text" name="parent_name" />
+
+    <label>Parent Contact</label>
+    <input type="text" name="parent_contact" />
+
+    <button type="submit" class="btn">Register Student</button>
+  </form>
+</section>

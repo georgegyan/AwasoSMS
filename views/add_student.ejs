@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add New Student | AwasoSMS</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Add New Student</h1>
+  </header>
+
+  <main>
+    <form action="/add" method="POST" class="student-form">
+      <label>Full Name</label>
+      <input type="text" name="full_name" placeholder="Enter full name" required>
+
+      <label>Class</label>
+      <input type="text" name="class_name" placeholder="Enter class (e.g. JHS 2)" required>
+
+      <label>Age</label>
+      <input type="number" name="age" min="5" max="25" required>
+
+      <label>Gender</label>
+      <select name="gender" required>
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+
+      <button type="submit">Add Student</button>
+    </form>
+
+    <div class="back-link">
+      <a href="/">← Back to Student List</a>
+    </div>
+  </main>
+</body>
+</html>

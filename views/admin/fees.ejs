@@ -1,0 +1,29 @@
+<!-- views/admin/fees.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Fees - Awaso Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>💰 Manage Fees</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Class ID</th>
+            <th>Amount</th>
+            <th>Term</th>
+        </tr>
+        <% fees.forEach(fee => { %>
+        <tr>
+            <td><%= fee.id %></td>
+            <td><%= fee.class_id %></td>
+            <td><%= fee.amount %></td>
+            <td><%= fee.term %></td>
+        </tr>
+        <% }) %>
+    </table>
+    <a href="/admin/fees/add">➕ Add New Fee</a>
+    <a href="/admin/fees/pay" class="btn">➕ Record Fee Payment</a>
+</body>
+</html>

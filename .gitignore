@@ -1,0 +1,22 @@
+node_modules/
+.env
+.DS_Store
+npm-debug.log
+coverage/
+.vscode/
+# Node.js
+node_modules/
+.env
+npm-debug.log
+package-lock.json
+
+# Logs
+logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/

@@ -1,0 +1,28 @@
+<!-- views/admin/users.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users - Awaso Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>👥 Manage Users</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Username</th>
+            <th>Role</th>
+        </tr>
+        <% users.forEach(user => { %>
+        <tr>
+            <td><%= user.id %></td>
+            <td><%= user.full_name %></td>
+            <td><%= user.username %></td>
+            <td><%= user.role %></td>
+        </tr>
+        <% }) %>
+    </table>
+    <a href="/admin/users/add">➕ Add New User</a>
+</body>
+</html>

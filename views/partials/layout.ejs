@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title || "Awaso Academy" %></title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f4f7f9; /* soft cream background */
+        }
+        .content-wrapper {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ Include Navbar -->
+    <%- include('partials/navbar') %>
+
+    <main class="content-wrapper">
+        <!-- ✅ Page Content Will Show Here -->
+        <%- body %>
+    </main>
+
+</body>
+</html>

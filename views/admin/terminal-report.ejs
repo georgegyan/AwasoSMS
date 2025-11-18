@@ -1,0 +1,89 @@
+<!-- views/admin/terminal-report.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Terminal Report - <%= student.first_name %> <%= student.last_name %></title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body { font-family: Arial; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #999; padding: 8px; }
+        h2, p { margin: 5px 0; }
+    </style>
+</head>
+ <%- include('../partials/admin-sidebar') %>
+<body onload="window.print()">
+    <h2>Awaso Academy International</h2>
+    <p>Terminal Report</p>
+    <h3>Student: <%= student.first_name %> <%= student.last_name %></h3>
+    <p>Class: <%= student.class_id %></p>
+
+    <table>
+    <thead>
+        <tr>
+            <th>Subject</th>
+            <th>Class<br>Score</th>
+            <th>Exam<br>Score</th>
+            <th>Total<br>Score</th>
+            <th>Grade</th>
+            <th>Remark</th>
+            <th>Pos</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% scores.forEach(score => { %>
+        <tr>
+            <td><%= score.subject_name %></td>
+            <td><%= score.class_score || 0 %></td>
+            <td><%= score.exam_score || 0 %></td>
+            <td><%= score.total_score || 0 %></td>
+            <td><%= score.grade %></td>
+            <td><%= score.remark %></td>
+            <td><%= score.subject_position || '?' %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+<!-- Behavior & Comments Section -->
+<div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+    <h4>📘 Student Development & Conduct</h4>
+
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+        <tr>
+            <th style="width: 30%; text-align: left;">Category</th>
+            <th style="text-align: left;">Details</th>
+        </tr>
+        <tr>
+            <td><strong>Attendance</strong></td>
+            <td>
+                <%= typeof behavior !== 'undefined' && behavior.attendance_days_present ? behavior.attendance_days_present : 0 %> days present,
+                <%= typeof behavior !== 'undefined' && behavior.attendance_days_absent ? behavior.attendance_days_absent : 0 %> days absent
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Conduct</strong></td>
+            <td><%= typeof behavior !== 'undefined' && behavior.conduct ? behavior.conduct : 'Not rated' %></td>
+        </tr>
+        <tr>
+            <td><strong>Interest & Participation</strong></td>
+            <td><%= typeof behavior !== 'undefined' && behavior.interest ? behavior.interest : 'N/A' %></td>
+        </tr>
+        <tr>
+            <td><strong>Class Teacher's Remark</strong></td>
+            <td><%= typeof behavior !== 'undefined' && behavior.teacher_remark ? behavior.teacher_remark : 'Good progress.' %></td>
+        </tr>
+        <tr>
+            <td><strong>Headmaster's Remark</strong></td>
+            <td><%= typeof behavior !== 'undefined' && behavior.headmaster_remark ? behavior.headmaster_remark : 'Keep up the good work.' %></td>
+        </tr>
+    </table>
+</div>
+<!-- Summary Section -->
+<div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+    <h4>📊 Academic Summary</h4>
+    <p><strong>Total Score:</strong> <%= totalScore %></p>
+    <p><strong>Average Score:</strong> <%= avgScore %>%</p>
+    <p><strong>Class Position:</strong> <%= classPosition %></p>
+</div>
+</body>
+</html>

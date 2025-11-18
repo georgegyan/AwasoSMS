@@ -1,0 +1,42 @@
+<!-- views/teacher/add-score.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Score - Awaso Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>📊 Input Student Score</h2>
+
+    <form action="/teacher/scores/add" method="POST">
+        <label>Student:</label><br>
+        <select name="student_id" required>
+            <% students.forEach(student => { %>
+            <option value="<%= student.id %>"><%= student.first_name %> <%= student.last_name %></option>
+            <% }) %>
+        </select><br><br>
+
+        <label>Subject:</label><br>
+        <select name="subject_id" required>
+            <% subjects.forEach(subject => { %>
+            <option value="<%= subject.id %>"><%= subject.name %> (<%= subject.type %>)</option>
+            <% }) %>
+        </select><br><br>
+
+        <label>Term:</label><br>
+        <select name="term" required>
+            <option value="1st Term">1st Term</option>
+            <option value="2nd Term">2nd Term</option>
+            <option value="3rd Term">3rd Term</option>
+        </select><br><br>
+
+        <label>Class Score (e.g. out of 30):</label><br>
+        <input type="number" name="class_score" max="30" required><br><br>
+
+        <label>Exam Score (e.g. out of 70):</label><br>
+        <input type="number" name="exam_score" max="70" required><br><br>
+
+        <button type="submit" class="btn">✅ Save Score</button>
+    </form>
+</body>
+</html>

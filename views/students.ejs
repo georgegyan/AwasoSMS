@@ -1,0 +1,36 @@
+<% layout('layout') %>
+<section class="content">
+  <h2>All Registered Students</h2>
+  <a href="/students/register" class="btn">+ Register New Student</a>
+
+  <table class="student-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Full Name</th>
+        <th>Class</th>
+        <th>Gender</th>
+        <th>DOB</th>
+        <th>Parent</th>
+        <th>Contact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (students.length === 0) { %>
+        <tr><td colspan="7">No students registered yet.</td></tr>
+      <% } else { %>
+        <% students.forEach((student, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= student.full_name %></td>
+            <td><%= student.class_name %></td>
+            <td><%= student.gender %></td>
+            <td><%= student.date_of_birth.toISOString().split('T')[0] %></td>
+            <td><%= student.parent_name || '-' %></td>
+            <td><%= student.parent_contact || '-' %></td>
+          </tr>
+        <% }) %>
+      <% } %>
+    </tbody>
+  </table>
+</section>

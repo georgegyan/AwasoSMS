@@ -1,0 +1,53 @@
+<!-- views/admin/add-behavior.ejs -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student Behavior - Awaso Academy</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h2>📝 Add Student Behavior & Attendance</h2>
+
+    <form action="/admin/behavior/add" method="POST">
+        <label>Student:</label><br>
+        <select name="student_id" required>
+            <% students.forEach(student => { %>
+            <option value="<%= student.id %>"><%= student.first_name %> <%= student.last_name %></option>
+            <% }) %>
+        </select><br><br>
+
+        <label>Term:</label><br>
+        <select name="term" required>
+            <option value="1st Term">1st Term</option>
+            <option value="2nd Term">2nd Term</option>
+            <option value="3rd Term">3rd Term</option>
+        </select><br><br>
+
+        <label>Attendance: Days Present</label><br>
+        <input type="number" name="attendance_days_present" value="0"><br><br>
+
+        <label>Days Absent</label><br>
+        <input type="number" name="attendance_days_absent" value="0"><br><br>
+
+        <label>Conduct:</label><br>
+        <select name="conduct">
+            <option value="Excellent">Excellent</option>
+            <option value="Very Good">Very Good</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Poor">Poor</option>
+        </select><br><br>
+
+        <label>Interest & Participation:</label><br>
+        <textarea name="interest" rows="3" placeholder="e.g., Active in class discussions, shows great interest in Science"></textarea><br><br>
+
+        <label>Class Teacher's Remark:</label><br>
+        <textarea name="teacher_remark" rows="3"></textarea><br><br>
+
+        <label>Headmaster's Remark:</label><br>
+        <textarea name="headmaster_remark" rows="3"></textarea><br><br>
+
+        <button type="submit" class="btn">💾 Save Report</button>
+    </form>
+</body>
+</html>
