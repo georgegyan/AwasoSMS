@@ -15,9 +15,4 @@ const pool = mysql.createPool({
 
 // Export the promise-based pool
 const promisePool = pool.promise();
-
-promisePool.getConnection()
-  .then(() => console.log('MySQL connected successfully!'))
-  .catch(err => console.error('MySQL connection error:', err.message));
-
 module.exports = promisePool;

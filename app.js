@@ -76,6 +76,12 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Something went wrong!' });
 });
 
+// expose session user to all EJS views so partials (navbar) can read `user`
+app.use((req, res, next) => {
+    res.locals.user = req.session && req.session.user ? req.session.user : null;
+    next();
+});
+
 // Routes
 app.use("/", mainRoutes);
 
